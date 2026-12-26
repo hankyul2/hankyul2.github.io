@@ -188,6 +188,28 @@
     object-fit: contain;
   }
 
+  .event-photo-link { display: block; cursor: zoom-in; }
+
+  .event-photo-link:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  .event-lightbox {
+    box-sizing: border-box;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 12px;
+    border: 0;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .event-lightbox::backdrop { background: rgba(0, 0, 0, 0.8); }
+  .event-lightbox-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .event-lightbox img { display: block; max-width: 100%; max-height: calc(100dvh - 96px); width: auto; height: auto; object-fit: contain; }
+  .event-lightbox-close { padding: 4px 9px; cursor: pointer; font: inherit; }
+
   .event-card figcaption {
     padding-top: 8px;
     color: var(--ink);
@@ -557,23 +579,33 @@
   <h2>Conference Snapshots</h2>
   <div class="event-gallery">
     <figure class="event-card">
-      <img src="images/event-ksc-2026.jpg" width="4032" height="3024" alt="" loading="lazy" decoding="async">
+      <a class="event-photo-link" href="images/event-ksc-2026.jpg" data-event="KSC 2026" aria-label="View KSC 2026 photo at full size">
+        <img src="images/event-ksc-2026.jpg" width="4032" height="3024" alt="" loading="lazy" decoding="async">
+      </a>
       <figcaption>KSC 2026<small class="event-location">Gyeongju,<br>South Korea&nbsp;<img class="event-flag" src="images/event-flag-kr.svg" alt="" width="15" height="10"></small></figcaption>
     </figure>
     <figure class="event-card">
-      <img src="images/event-neurips-2026.jpg" width="840" height="560" alt="" loading="lazy" decoding="async">
+      <a class="event-photo-link" href="images/event-neurips-2026.jpg" data-event="NeurIPS 2026" aria-label="View NeurIPS 2026 photo at full size">
+        <img src="images/event-neurips-2026.jpg" width="840" height="560" alt="" loading="lazy" decoding="async">
+      </a>
       <figcaption>NeurIPS 2026<small class="event-location">Atlanta,<br>USA&nbsp;<img class="event-flag" src="images/event-flag-us.svg" alt="" width="19" height="10"></small></figcaption>
     </figure>
     <figure class="event-card">
-      <img src="images/event-kccv-2025.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      <a class="event-photo-link" href="images/event-kccv-2025.jpg" data-event="KCCV 2025" aria-label="View KCCV 2025 photo at full size">
+        <img src="images/event-kccv-2025.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      </a>
       <figcaption>KCCV 2025<small class="event-location">Busan,<br>South Korea&nbsp;<img class="event-flag" src="images/event-flag-kr.svg" alt="" width="15" height="10"></small></figcaption>
     </figure>
     <figure class="event-card">
-      <img src="images/event-cvpr-2025.jpg" width="4032" height="3024" alt="" loading="lazy" decoding="async">
+      <a class="event-photo-link" href="images/event-cvpr-2025.jpg" data-event="CVPR 2025" aria-label="View CVPR 2025 photo at full size">
+        <img src="images/event-cvpr-2025.jpg" width="4032" height="3024" alt="" loading="lazy" decoding="async">
+      </a>
       <figcaption>CVPR 2025<small class="event-location">Nashville,<br>USA&nbsp;<img class="event-flag" src="images/event-flag-us.svg" alt="" width="19" height="10"></small></figcaption>
     </figure>
     <figure class="event-card">
-      <img src="images/event-wacv-2025.jpg" width="4032" height="2268" alt="" loading="lazy" decoding="async">
+      <a class="event-photo-link" href="images/event-wacv-2025.jpg" data-event="WACV 2025" aria-label="View WACV 2025 photo at full size">
+        <img src="images/event-wacv-2025.jpg" width="4032" height="2268" alt="" loading="lazy" decoding="async">
+      </a>
       <figcaption>WACV 2025<small class="event-location">Tucson,<br>USA&nbsp;<img class="event-flag" src="images/event-flag-us.svg" alt="" width="19" height="10"></small></figcaption>
     </figure>
   </div>
@@ -922,5 +954,42 @@
   });
 </script>
 
+<dialog class="event-lightbox" id="event-lightbox" aria-labelledby="event-lightbox-title">
+  <div class="event-lightbox-bar">
+    <strong id="event-lightbox-title"></strong>
+    <form method="dialog"><button class="event-lightbox-close" autofocus>Close</button></form>
+  </div>
+  <img alt="">
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById("event-lightbox");
+  if (typeof dialog.showModal !== "function") return;
+  const photo = dialog.querySelector("img");
+  const title = document.getElementById("event-lightbox-title");
+  let opener;
+  document.querySelectorAll(".event-photo-link").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      title.textContent = link.dataset.event;
+      photo.alt = link.dataset.event + " conference photo";
+      photo.src = link.href;
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    photo.removeAttribute("src");
+    opener?.focus({ preventScroll: true });
+  });
+})();
+</script>
 </body>
 </html>
