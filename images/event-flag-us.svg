@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 120">
+  <rect width="228" height="120" fill="#fff"/>
+  <path d="M0 4.61538h228M0 23.07692h228M0 41.53846h228M0 60.00000h228M0 78.46154h228M0 96.92308h228M0 115.38462h228" stroke="#b31942" stroke-width="9.23077"/>
+  <rect width="91.2" height="64.61538" fill="#0a3161"/>
+  <defs><path id="s" d="M0-3 .71-.97H2.85L1.15.37l.61 2.06L0 1.2l-1.76 1.23.61-2.06-1.7-1.34h2.14Z"/></defs>
+  <g fill="#fff">
+    <use href="#s" x="7.6" y="5.4"/><use href="#s" x="22.8" y="5.4"/><use href="#s" x="38.0" y="5.4"/><use href="#s" x="53.2" y="5.4"/><use href="#s" x="68.4" y="5.4"/><use href="#s" x="83.6" y="5.4"/>
+    <use href="#s" x="15.2" y="10.8"/><use href="#s" x="30.4" y="10.8"/><use href="#s" x="45.6" y="10.8"/><use href="#s" x="60.8" y="10.8"/><use href="#s" x="76.0" y="10.8"/>
+    <use href="#s" x="7.6" y="16.2"/><use href="#s" x="22.8" y="16.2"/><use href="#s" x="38.0" y="16.2"/><use href="#s" x="53.2" y="16.2"/><use href="#s" x="68.4" y="16.2"/><use href="#s" x="83.6" y="16.2"/>
+    <use href="#s" x="15.2" y="21.6"/><use href="#s" x="30.4" y="21.6"/><use href="#s" x="45.6" y="21.6"/><use href="#s" x="60.8" y="21.6"/><use href="#s" x="76.0" y="21.6"/>
+    <use href="#s" x="7.6" y="27.0"/><use href="#s" x="22.8" y="27.0"/><use href="#s" x="38.0" y="27.0"/><use href="#s" x="53.2" y="27.0"/><use href="#s" x="68.4" y="27.0"/><use href="#s" x="83.6" y="27.0"/>
+    <use href="#s" x="15.2" y="32.4"/><use href="#s" x="30.4" y="32.4"/><use href="#s" x="45.6" y="32.4"/><use href="#s" x="60.8" y="32.4"/><use href="#s" x="76.0" y="32.4"/>
+    <use href="#s" x="7.6" y="37.8"/><use href="#s" x="22.8" y="37.8"/><use href="#s" x="38.0" y="37.8"/><use href="#s" x="53.2" y="37.8"/><use href="#s" x="68.4" y="37.8"/><use href="#s" x="83.6" y="37.8"/>
+    <use href="#s" x="15.2" y="43.2"/><use href="#s" x="30.4" y="43.2"/><use href="#s" x="45.6" y="43.2"/><use href="#s" x="60.8" y="43.2"/><use href="#s" x="76.0" y="43.2"/>
+    <use href="#s" x="7.6" y="48.6"/><use href="#s" x="22.8" y="48.6"/><use href="#s" x="38.0" y="48.6"/><use href="#s" x="53.2" y="48.6"/><use href="#s" x="68.4" y="48.6"/><use href="#s" x="83.6" y="48.6"/>
+  </g>
+</svg>

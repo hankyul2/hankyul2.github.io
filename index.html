@@ -195,6 +195,23 @@
     line-height: 1.5;
   }
 
+  .event-location {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .event-card img.event-flag {
+    display: inline-block;
+    width: auto;
+    height: 10px;
+    aspect-ratio: auto;
+    margin-inline-start: 3px;
+    vertical-align: baseline;
+    outline: 1px solid var(--rule);
+  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .event-card:hover {
       transform: translateY(-4px);
@@ -541,23 +558,23 @@
   <div class="event-gallery">
     <figure class="event-card">
       <img src="images/event-ksc-2026.jpg" width="4032" height="3024" alt="" loading="lazy" decoding="async">
-      <figcaption>KSC 2026</figcaption>
+      <figcaption>KSC 2026<small class="event-location">Gyeongju, Republic of&nbsp;Korea&nbsp;<img class="event-flag" src="images/event-flag-kr.svg" alt="" width="15" height="10"></small></figcaption>
     </figure>
     <figure class="event-card">
       <img src="images/event-neurips-2026.jpg" width="840" height="560" alt="" loading="lazy" decoding="async">
-      <figcaption>NeurIPS 2026</figcaption>
+      <figcaption>NeurIPS 2026<small class="event-location">Atlanta, Georgia, United States of&nbsp;America&nbsp;<img class="event-flag" src="images/event-flag-us.svg" alt="" width="19" height="10"></small></figcaption>
     </figure>
     <figure class="event-card">
       <img src="images/event-kccv-2025.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-      <figcaption>KCCV 2025</figcaption>
+      <figcaption>KCCV 2025<small class="event-location">Busan, Republic of&nbsp;Korea&nbsp;<img class="event-flag" src="images/event-flag-kr.svg" alt="" width="15" height="10"></small></figcaption>
     </figure>
     <figure class="event-card">
       <img src="images/event-cvpr-2025.jpg" width="4032" height="3024" alt="" loading="lazy" decoding="async">
-      <figcaption>CVPR 2025</figcaption>
+      <figcaption>CVPR 2025<small class="event-location">Nashville, Tennessee, United States of&nbsp;America&nbsp;<img class="event-flag" src="images/event-flag-us.svg" alt="" width="19" height="10"></small></figcaption>
     </figure>
     <figure class="event-card">
       <img src="images/event-wacv-2025.jpg" width="4032" height="2268" alt="" loading="lazy" decoding="async">
-      <figcaption>WACV 2025</figcaption>
+      <figcaption>WACV 2025<small class="event-location">Tucson, Arizona, United States of&nbsp;America&nbsp;<img class="event-flag" src="images/event-flag-us.svg" alt="" width="19" height="10"></small></figcaption>
     </figure>
   </div>
 </section>
