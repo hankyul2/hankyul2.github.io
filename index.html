@@ -219,6 +219,7 @@
   .legend { margin-top: 14px; font-style: italic; }
 
   .tag { white-space: nowrap; color: var(--tag); }
+  .research-emphasis { color: var(--tag); font-weight: 600; }
 
   a[href^="#"] { color: var(--tag); }        /* paper / project tags */
 
@@ -298,6 +299,8 @@
     display: block;
     border: none;
   }
+
+  .pub img.pub-figure-contain { object-fit: contain; }
 
   /* the text column is capped at the figure height */
   .pub .body {
@@ -450,12 +453,13 @@
 </section>
 
 <section id="interests">
-  <p>I am interested in advancing the frontiers of state-of-the-art algorithms to achieve breakthrough performance. My expertise lies in improving efficiency through architectures, compression, and learning algorithms for vision models and large language models. My work spans four directions:</p>
+  <p>I am passionate about advancing research in real-time humanoid AI. My expertise lies in improving <strong class="research-emphasis">efficiency</strong> through architectures, compression, and learning algorithms across modalities, e.g., vision, LLM, speech.</p>
   <ul>
     <li><b>Efficient architecture</b>: linear attention <a href="#p-imhsa">[S.1]</a> and multi-token self-distillation <a href="#p-map">[C.1]</a>.</li>
     <li><b>Compression</b>: quantization <a href="#p-svq">[C.3]</a>, pruning <a href="#p-lpcvc">[S.2]</a>, slimming <a href="#p-plugdec">[S.3]</a>, speculative decoding <a href="#p-loadmatch">[S.7]</a>.</li>
     <li><b>On-device learning</b>: quantized post-training <a href="#p-lema">[S.6]</a> and continual learning <span class="tag">[<a href="#p-respacing">C.2</a>, <a href="#p-aux">S.4</a>]</span>.</li>
-    <li><b>Embodied AI</b>: VLA <a href="#p-vla">[S.5]</a>, medical perception <span class="tag">[<a href="#p-adnet">J.1</a>, <a href="#p-p2">P.2</a>, <a href="#p-p4">P.4</a>]</span>, and face identification <span class="tag">[<a href="#p-p1">P.1</a>, <a href="#p-p3">P.3</a>]</span>.</li>
+    <li><b>Physical AI</b>: efficient-VLA <a href="#p-vla">[S.5]</a> and speech-VLA <span class="tag">[<a href="#p-hga">S.8</a>, <a href="#p-soundvla">S.9</a>]</span>.</li>
+    <li><b>AI application</b>: medical perception <span class="tag">[<a href="#p-adnet">J.1</a>, <a href="#p-p2">P.2</a>, <a href="#p-p4">P.4</a>]</span> and face identification <span class="tag">[<a href="#p-p1">P.1</a>, <a href="#p-p3">P.3</a>]</span>.</li>
   </ul>
 </section>
 
@@ -555,6 +559,32 @@
       <div class="highlight"><span class="summary-label">Highlight:</span> Accomplished up to 7.5× model compression and 2.8× end-to-end speedup as measured on LLaMA-family benchmarks at 1.61-bit precision by co-optimizing SVD pruning and quantization.</div>
       <div class="keywords"><span class="summary-label">Keywords:</span> LLM compression · pruning · quantization</div>
       <div class="pub-actions"><a class="pub-action" href="https://arxiv.org/pdf/2610.06026">PDF</a><a class="pub-action" href="https://github.com/MMAI-Laboratory/DBW">CODE</a></div>
+    </div>
+  </div>
+
+  <div class="pub" id="p-soundvla">
+    <div class="pub-figure"><span class="venue-tag">Preprint</span><img class="pub-figure-contain" src="images/soundvla.png" alt="Success rates with and without acoustic cues on robot manipulation benchmarks" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="paper-title"><span class="tag">[S.9]</span> Acoustic-Bench: A Diagnostic Benchmark for Sound-critical Robot Manipulation.</div>
+      <div class="authors">Donghyun Kim, <span class="me">Hankyul Kang</span>, and Jongbin Ryu.</div>
+      <div class="venue">Under review, 2026</div>
+      <div class="tldr"><span class="summary-label">TL;DR:</span> Benchmarks robot manipulation tasks where sound determines when to act, which object to select, or how long to continue.</div>
+      <div class="highlight"><span class="summary-label">Highlight:</span> Achieved 71.4% average success across eight sound-critical tasks versus 56.8% for the best prior audio policy by combining acoustic event history with streaming audio.</div>
+      <div class="keywords"><span class="summary-label">Keywords:</span> speech-VLA · acoustic events · robot manipulation</div>
+      <div class="pub-actions"><span class="pub-action disabled">PDF</span></div>
+    </div>
+  </div>
+
+  <div class="pub" id="p-hga">
+    <div class="pub-figure"><span class="venue-tag">Preprint</span><img class="pub-figure-contain" src="images/hga.png" alt="Speaker-relative query cone and bearings of candidate objects" loading="lazy" decoding="async"></div>
+    <div class="body">
+      <div class="paper-title"><span class="tag">[S.8]</span> HearGroundAct: Visual Grounding by Ear for Deictic Robot Manipulation.</div>
+      <div class="authors">Eunju Sin, <span class="me">Hankyul Kang</span>, and Jongbin Ryu.</div>
+      <div class="venue">Under review, 2026</div>
+      <div class="tldr"><span class="summary-label">TL;DR:</span> Uses speaker direction and follow-up questions to resolve ambiguous instructions in robot manipulation.</div>
+      <div class="highlight"><span class="summary-label">Highlight:</span> Achieved 93.6% success on HGA-LIBERO with up to four dialogue turns, versus 13.0% for RoboOmni, by combining audio localization with interactive visual grounding.</div>
+      <div class="keywords"><span class="summary-label">Keywords:</span> speech-VLA · spatial audio · visual grounding</div>
+      <div class="pub-actions"><span class="pub-action disabled">PDF</span></div>
     </div>
   </div>
 
