@@ -168,6 +168,43 @@
   p { margin: 0 0 14px; }
   p:last-child { margin-bottom: 0; }
 
+  .event-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .event-card {
+    margin: 0;
+    min-width: 0;
+    border: 1px solid var(--rule);
+    background: #fff;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .event-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #f6f6f6;
+  }
+
+  .event-card figcaption { padding: 8px 10px 10px; line-height: 1.5; }
+  .event-card-title { display: block; color: var(--tag); font-weight: 600; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .event-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   /* ---------- lists ---------- */
 
   ul {
@@ -493,6 +530,28 @@
       <div class="what"><em>Student Research Intern</em>, <a href="https://company.ggq.gg/">GGQ Company Inc.</a>, Korea</div>
     </li>
   </ul>
+</section>
+
+<section id="event-highlights">
+  <h2>Hilight</h2>
+  <div class="event-gallery">
+    <figure class="event-card">
+      <img src="images/event-ksc-2026.jpg" width="4032" height="3024" alt="" loading="lazy" decoding="async">
+      <figcaption><strong class="event-card-title">KSC 2026</strong></figcaption>
+    </figure>
+    <figure class="event-card">
+      <img src="images/event-kccv-2025.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      <figcaption><strong class="event-card-title">KCCV 2025</strong></figcaption>
+    </figure>
+    <figure class="event-card">
+      <img src="images/event-cvpr-2025.jpg" width="4032" height="3024" alt="" loading="lazy" decoding="async">
+      <figcaption><strong class="event-card-title">CVPR 2025</strong>Nashville · LPCV Track 1 winner</figcaption>
+    </figure>
+    <figure class="event-card">
+      <img src="images/event-wacv-2025.jpg" width="4032" height="2268" alt="" loading="lazy" decoding="async">
+      <figcaption><strong class="event-card-title">WACV 2025</strong>Tucson · <a href="#p-map">MAP paper</a></figcaption>
+    </figure>
+  </div>
 </section>
 
 <section id="news">
